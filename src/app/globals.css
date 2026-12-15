@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #123a5c;
+  --color-navy-dark: #0c2942;
+  --color-leaf: #5b8c2a;
+  --color-leaf-dark: #43691e;
+  --color-gold: #d4a03c;
+  --color-gold-dark: #b8892f;
+  --color-earth: #8b6f47;
+  --color-bg: #f8f9f6;
+  --color-surface: #ffffff;
+  --color-border: #dce1d8;
+  --color-ink: #1c2b36;
+  --color-muted: #5e6b66;
+  --color-success: #3e7d2e;
+  --color-error: #b3261e;
+
+  --font-heading: var(--font-source-serif), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --radius-card: 6px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(3rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-3rem);
+    opacity: 0;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 2px;
+}
