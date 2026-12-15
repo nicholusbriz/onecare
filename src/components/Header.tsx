@@ -58,8 +58,6 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [menuClicked, setMenuClicked] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isHome = pathname === "/";
-  const solid = !isHome || scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -70,22 +68,10 @@ export default function Header() {
 
   return (
     <header
-      className={`${
-        isHome ? (scrolled ? "fixed top-0 inset-x-0" : "absolute top-0 inset-x-0") : "sticky top-0"
-      } z-40 transition-colors duration-300 ${
-        isHome
-          ? scrolled
-            ? "bg-navy/40 backdrop-blur-xl border-b border-gold/50"
-            : ""
-          : "bg-navy border-b border-gold"
+      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
+        scrolled ? "bg-navy-dark/80 backdrop-blur-xl" : "bg-navy-dark"
       }`}
     >
-      {!solid && (
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-navy/50 via-navy/15 to-transparent pointer-events-none"
-          aria-hidden
-        />
-      )}
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="relative flex items-center h-16 shrink-0" onClick={() => setOpen(false)}>
@@ -131,7 +117,7 @@ export default function Header() {
                           : "invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100"
                       }`}
                     >
-                      <div className="bg-navy border border-white/10 rounded-lg shadow-2xl py-2 min-w-48">
+                      <div className="bg-navy-dark border border-white/10 rounded-lg shadow-2xl py-2 min-w-48">
                         {item.children.map((c) => (
                           <Link
                             key={c.href}
@@ -187,7 +173,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="lg:hidden border-t border-white/10 bg-navy px-4 py-3 max-h-[70vh] overflow-y-auto" aria-label="Mobile">
+        <nav className="lg:hidden border-t border-white/10 bg-navy-dark px-4 py-3 max-h-[70vh] overflow-y-auto" aria-label="Mobile">
           {nav.map((item) =>
             item.children ? (
               <div key={item.label}>

@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1 flex flex-col">
+        <main id="main" className="flex-1 flex flex-col pt-16">
           {children}
         </main>
         <Footer />

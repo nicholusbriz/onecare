@@ -12,7 +12,7 @@ const exploreLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-dark text-white/80 border-t-2 border-gold">
+    <footer className="bg-navy-dark text-white/80">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-12">
         {/* Brand */}
         <div className="md:col-span-5">
