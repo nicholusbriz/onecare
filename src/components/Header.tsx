@@ -46,10 +46,8 @@ function isChildActive(pathname: string, children?: NavChild[]) {
 }
 
 const linkClasses = (active: boolean) =>
-  `relative px-3 py-2 text-sm transition-colors duration-200 ${
-    active ? "text-gold font-semibold" : "text-white/80 hover:text-gold"
-  } after:absolute after:left-3 after:right-3 after:bottom-1 after:h-0.5 after:bg-gold after:transition-transform after:duration-200 after:origin-left ${
-    active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
+  `px-1 py-2 text-[15px] font-medium transition-colors duration-200 ${
+    active ? "text-gold font-semibold" : "text-white/75 hover:text-white"
   }`;
 
 export default function Header() {
@@ -72,22 +70,21 @@ export default function Header() {
         scrolled ? "bg-navy-dark/80 backdrop-blur-xl" : "bg-navy-dark"
       }`}
     >
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="relative flex items-center h-16 shrink-0" onClick={() => setOpen(false)}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex h-20 items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/onecarefoundation.jpg"
               alt="One Care Foundation logo"
-              className="absolute left-0 top-2 h-16 w-16 md:h-20 md:w-20 object-contain rounded-none bg-white p-1.5 shadow-2xl"
+              className="h-12 w-12 object-contain"
             />
-            <span className="font-heading text-xl font-bold text-white leading-tight ml-20 md:ml-24">
-              One Care
-              <span className="block">Foundation</span>
+            <span className="font-heading text-lg font-bold text-white leading-none whitespace-nowrap">
+              One Care Foundation
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-8" aria-label="Main">
             {nav.map((item) => {
               if (item.children) {
                 const active = isChildActive(pathname, item.children);
@@ -111,7 +108,7 @@ export default function Header() {
                       </svg>
                     </button>
                     <div
-                      className={`absolute left-0 top-full pt-2 z-50 transition-opacity duration-200 ${
+                      className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 transition-opacity duration-200 ${
                         menuClicked
                           ? "invisible opacity-0"
                           : "invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100"
@@ -143,20 +140,23 @@ export default function Header() {
                 </Link>
               );
             })}
-            <Link
-              href="/donate"
-              className="ml-3 bg-gold text-navy font-semibold text-sm px-5 py-2.5 rounded hover:bg-gold-dark transition-colors"
-            >
-              Donate <span aria-hidden>→</span>
-            </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Link
               href="/donate"
-              className="lg:hidden bg-gold text-navy font-semibold text-sm px-4 py-2 rounded hover:bg-gold-dark transition-colors"
+              className="hidden lg:inline-flex items-center gap-2 rounded-full bg-gold px-[26px] py-2.5 text-[15px] font-semibold text-navy transition-all duration-200 hover:bg-gold-dark hover:shadow-lg hover:-translate-y-0.5"
             >
-              Donate <span aria-hidden>→</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              Donate
+            </Link>
+            <Link
+              href="/donate"
+              className="lg:hidden inline-flex items-center rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy"
+            >
+              Donate
             </Link>
             <button
               className="lg:hidden p-2 text-white"
@@ -178,7 +178,7 @@ export default function Header() {
             item.children ? (
               <div key={item.label}>
                 <button
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded text-sm text-white/80"
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded text-[15px] font-medium text-white/80"
                   onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
                   aria-expanded={openMenu === item.label}
                 >
@@ -213,7 +213,7 @@ export default function Header() {
                 key={item.label}
                 href={item.href!}
                 onClick={() => setOpen(false)}
-                className={`block px-3 py-2.5 rounded text-sm ${
+                className={`block px-3 py-2.5 rounded text-[15px] font-medium ${
                   pathname === item.href ? "text-gold font-semibold bg-white/10" : "text-white/80"
                 }`}
               >
