@@ -72,14 +72,14 @@ export default function Header() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-20 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0" onClick={() => setOpen(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/onecarefoundation.jpg"
               alt="One Care Foundation logo"
-              className="h-10 w-10 md:h-12 md:w-12 object-contain"
+              className="h-9 w-9 sm:h-10 sm:w-10 md:h-12 md:w-12 object-contain"
             />
-            <span className="font-heading text-base md:text-lg font-bold text-white leading-none whitespace-nowrap">
+            <span className="font-heading text-xs sm:text-sm md:text-lg font-bold text-white leading-none whitespace-nowrap">
               One Care Foundation
             </span>
           </Link>
@@ -142,7 +142,7 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/donate"
               className="hidden lg:inline-flex items-center gap-2 rounded-full bg-gold px-[26px] py-2.5 text-[15px] font-semibold text-navy transition-all duration-200 hover:bg-gold-dark hover:shadow-lg hover:-translate-y-0.5"
@@ -154,7 +154,7 @@ export default function Header() {
             </Link>
             <Link
               href="/donate"
-              className="lg:hidden inline-flex items-center justify-center rounded-full bg-gold px-[18px] py-2 text-sm font-semibold text-navy"
+              className="lg:hidden inline-flex items-center justify-center rounded-full bg-gold px-3 py-1.5 text-xs sm:text-sm font-semibold text-navy"
             >
               Donate
             </Link>
